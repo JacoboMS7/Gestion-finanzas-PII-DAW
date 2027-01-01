@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\UsuarioControlador;
+use App\Http\Controllers\CarteraControlador;
 use Illuminate\Support\Facades\Route;
 /**
  * TODO: login con recuerdame contraseña ¿y recordar credenciales?
@@ -17,8 +18,8 @@ use Illuminate\Support\Facades\Route;
  * TODO: darle un nombre a la web
  * TODO: modo oscuro guardando cookie
  * TODO: diseño adaptable + estilos
+ * TODO: controlar acceso a rutas
  */
 Route::get('/', [UsuarioControlador::class, "mostrarLogin"])->name("login.index");
 Route::post('/', [UsuarioControlador::class, "iniciarSesion"])->name("login.submit");
-//placeholder
-Route::get('/exito', [UsuarioControlador::class, "mostrarExito"])->name("exito.index");
+Route::get('/panel', [CarteraControlador::class, "devolverCarteras"])->name("panel.index");

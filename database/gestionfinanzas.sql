@@ -25,7 +25,7 @@ CREATE TABLE
     usuarios_carteras (
         usuario_id INT NOT NULL,
         cartera_id INT NOT NULL,
-        rol VARCHAR(30) NOT NULL,
+        rol ENUM ('Administrador', 'Colaborador', 'Solo lectura') NOT NULL,
         PRIMARY KEY (usuario_id, cartera_id),
         FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE,
         FOREIGN KEY (cartera_id) REFERENCES carteras (id) ON DELETE CASCADE
@@ -191,14 +191,14 @@ INSERT INTO
     usuarios_carteras (usuario_id, cartera_id, rol)
 VALUES
     (1, 1, 'Administrador'),
-    (2, 1, 'Editor'),
-    (3, 1, 'Miembro'),
+    (2, 1, 'Colaborador'),
+    (3, 1, 'Colaborador'),
     (4, 1, 'Solo lectura'),
     (5, 2, 'Administrador'),
-    (6, 2, 'Miembro'),
-    (7, 2, 'Miembro'),
+    (6, 2, 'Colaborador'),
+    (7, 2, 'Colaborador'),
     (1, 3, 'Administrador'),
-    (2, 3, 'Miembro'),
+    (2, 3, 'Colaborador'),
     (1, 4, 'Administrador'),
     (2, 5, 'Administrador'),
     (3, 6, 'Administrador'),

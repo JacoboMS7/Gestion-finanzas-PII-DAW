@@ -17,11 +17,8 @@ class UsuarioControlador extends Controller
         if (!$usuario) {
             return redirect()->route("login.index");
         } else {
-            return redirect()->route("exito.index");
+            $request->session()->put('usuario_id', $usuario->id);
+            return redirect()->route("panel.index");
         }
-    }
-    public function mostrarExito()
-    {
-        return view("exito");
     }
 }
